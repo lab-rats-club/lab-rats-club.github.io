@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab rats club shop</title>
-<meta name="claude:search" content="Storefront page for lab rats club, an apparel and accessories brand from Boston for the chronically curious. Visitors browse the Cohort 1 items: PhD pending tote and cap, Reviewer 2 cap and mug, Major Revisions sticker. Cobalt blue, white and cream with typewriter lettering, laid out like a research paper with figure captions.">
+<meta name="claude:search" content="Storefront page for lab rats club, an apparel and accessories brand from Boston for the chronically curious. Visitors browse the Cohort 1 items and open each one on its own view with a pre-order link: PhD pending tote and cap, Reviewer 2 cap and mug, Major Revisions sticker. Cobalt blue, white and cream with typewriter lettering, laid out like a research paper with figure captions.">
 <style>
 /* Layout idea: the shop reads like a paper. Cobalt title page, then numbered figures on white. Brand kit palette and type; single theme by choice. */
 @font-face{font-family:"DejaVu Sans Mono";src:url(fonts/DejaVuSansMono.woff) format("woff");font-weight:400;font-display:swap}
@@ -45,6 +45,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .btn.solid{background:#fff;color:var(--blue)}
 .btn:hover{background:var(--canvas);border-color:var(--canvas);color:var(--blue-deep)}
 @media (max-width:720px){.hero{grid-template-columns:1fr;padding:36px 0 44px}.hero .mark{max-width:200px;justify-self:start;order:-1}}
+body.viewing .hero,body.viewing .home{display:none}
+body.viewing .nav{border-bottom:0}
 </style>
 <header class="top" id="top">
   <div class="wrap">
@@ -74,39 +76,140 @@ section{padding:64px 0}
 .head h2{font-size:clamp(22px,3.4vw,30px)}
 .head span{color:var(--mute);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 24px}
-.item{margin:0;display:flex;flex-direction:column;gap:12px}
+.item{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.item:hover h3{color:var(--blue);text-decoration:underline}
+.item img{margin-bottom:4px}
 .item img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--blue)}
-.item figcaption{display:flex;flex-direction:column;gap:4px}
 .fig{font-size:12px;color:var(--stamp);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .item h3{font-size:18px;line-height:1.25}
-.item p{margin:0;color:var(--mute);font-size:13.5px}
-.tag{align-self:flex-start;margin-top:6px;font-size:12px;border:1px solid var(--ink);padding:2px 8px}
-@media (max-width:720px){@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:28px 14px}.item h3{font-size:15px}section{padding:44px 0}}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:28px 14px}.item h3{font-size:15px}section{padding:44px 0}}
 </style>
-<section id="items">
+<section id="items" class="home">
   <div class="wrap">
     <div class="head"><h2>Materials</h2><span>Cohort 1</span></div>
     <div class="grid">
-      <figure class="item">
+      <a class="item" href="#phd-pending-tote">
         <img src="img/tote-phd-pending.jpg" width="900" height="1200" alt="Natural canvas tote bag printed with PhD pending in black typewriter lettering">
-        <figcaption><span class="fig">Fig. 1</span><h3>PhD pending tote</h3></figcaption>
-      </figure>
-      <figure class="item">
+        <span class="fig">Fig. 1</span>
+        <h3>PhD pending tote</h3>
+      </a>
+      <a class="item" href="#reviewer-2-cap">
         <img src="img/cap-reviewer-2.jpg" width="900" height="1200" alt="Cream cotton cap embroidered with Reviewer 2 in black">
-        <figcaption><span class="fig">Fig. 2</span><h3>Reviewer 2 cap</h3></figcaption>
-      </figure>
-      <figure class="item">
+        <span class="fig">Fig. 2</span>
+        <h3>Reviewer 2 cap</h3>
+      </a>
+      <a class="item" href="#phd-pending-cap">
         <img src="img/cap-phd-pending.jpg" width="900" height="1200" alt="Cream cotton cap embroidered with PhD pending in black">
-        <figcaption><span class="fig">Fig. 3</span><h3>PhD pending cap</h3></figcaption>
-      </figure>
-      <figure class="item">
+        <span class="fig">Fig. 3</span>
+        <h3>PhD pending cap</h3>
+      </a>
+      <a class="item" href="#reviewer-2-mug">
         <img src="img/mug-reviewer-2.jpg" width="900" height="1200" alt="White ceramic mug of coffee printed with Reviewer 2 in black">
-        <figcaption><span class="fig">Fig. 4</span><h3>Reviewer 2 mug</h3></figcaption>
-      </figure>
-      <figure class="item">
+        <span class="fig">Fig. 4</span>
+        <h3>Reviewer 2 mug</h3>
+      </a>
+      <a class="item" href="#major-revisions-sticker">
         <img src="img/sticker-major-revisions.jpg" width="900" height="1200" alt="Red and white Major Revisions stamp sticker on a silver laptop lid">
-        <figcaption><span class="fig">Fig. 5</span><h3>Major Revisions sticker</h3></figcaption>
-      </figure>
+        <span class="fig">Fig. 5</span>
+        <h3>Major Revisions sticker</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.product{padding:28px 0 64px}
+.back{display:inline-block;font-size:14px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px;margin-bottom:24px}
+.back:hover{color:var(--blue);border-color:var(--blue)}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.pd img{width:100%;background:var(--blue)}
+.info{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.info h2{font-size:clamp(26px,4.4vw,42px);line-height:1.12}
+.price{margin:0;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.desc,.soon{margin:0;color:var(--mute)}
+.buy{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;border:2px solid var(--blue);padding:14px 22px;font-weight:700;text-decoration:none}
+.buy:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.buy.alt{background:#fff;color:var(--blue);margin-top:0}
+.buy.alt:hover{background:var(--canvas)}
+.product a:focus-visible,.item:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (max-width:720px){.pd{grid-template-columns:1fr;gap:20px}.buy{align-self:stretch;text-align:center}}
+</style>
+<section class="product" id="phd-pending-tote" hidden>
+  <div class="wrap">
+    <a class="back" href="#items">&larr; All items</a>
+    <div class="pd">
+      <img src="img/tote-phd-pending.jpg" width="900" height="1200" alt="Natural canvas tote bag printed with PhD pending in black typewriter lettering">
+      <div class="info">
+        <span class="fig">Fig. 1 &middot; Cohort 1</span>
+        <h2>PhD pending tote</h2>
+        <p class="price">$45</p>
+        <p class="desc">Natural canvas tote, black typewriter print.</p>
+        <a class="buy" href="https://square.link/u/7DySO5I1">Pre-order on Square</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="product" id="reviewer-2-cap" hidden>
+  <div class="wrap">
+    <a class="back" href="#items">&larr; All items</a>
+    <div class="pd">
+      <img src="img/cap-reviewer-2.jpg" width="900" height="1200" alt="Cream cotton cap embroidered with Reviewer 2 in black">
+      <div class="info">
+        <span class="fig">Fig. 2 &middot; Cohort 1</span>
+        <h2>Reviewer 2 cap</h2>
+        
+        <p class="desc">Cream twill cap, black embroidery.</p>
+        <p class="soon">Pre-order link coming soon.</p>
+        <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="product" id="phd-pending-cap" hidden>
+  <div class="wrap">
+    <a class="back" href="#items">&larr; All items</a>
+    <div class="pd">
+      <img src="img/cap-phd-pending.jpg" width="900" height="1200" alt="Cream cotton cap embroidered with PhD pending in black">
+      <div class="info">
+        <span class="fig">Fig. 3 &middot; Cohort 1</span>
+        <h2>PhD pending cap</h2>
+        
+        <p class="desc">Cream twill cap, black embroidery.</p>
+        <p class="soon">Pre-order link coming soon.</p>
+        <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="product" id="reviewer-2-mug" hidden>
+  <div class="wrap">
+    <a class="back" href="#items">&larr; All items</a>
+    <div class="pd">
+      <img src="img/mug-reviewer-2.jpg" width="900" height="1200" alt="White ceramic mug of coffee printed with Reviewer 2 in black">
+      <div class="info">
+        <span class="fig">Fig. 4 &middot; Cohort 1</span>
+        <h2>Reviewer 2 mug</h2>
+        
+        <p class="desc">White ceramic mug, black print.</p>
+        <p class="soon">Pre-order link coming soon.</p>
+        <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="product" id="major-revisions-sticker" hidden>
+  <div class="wrap">
+    <a class="back" href="#items">&larr; All items</a>
+    <div class="pd">
+      <img src="img/sticker-major-revisions.jpg" width="900" height="1200" alt="Red and white Major Revisions stamp sticker on a silver laptop lid">
+      <div class="info">
+        <span class="fig">Fig. 5 &middot; Cohort 1</span>
+        <h2>Major Revisions sticker</h2>
+        
+        <p class="desc">Red rubber-stamp sticker.</p>
+        <p class="soon">Pre-order link coming soon.</p>
+        <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
+      </div>
     </div>
   </div>
 </section>
@@ -129,5 +232,16 @@ footer{padding:44px 0;font-size:14px;border-top:2px solid var(--ink)}
   </div>
 </footer>
 
+<script>
+// Each item has its own view, shown when its id is in the address (#phd-pending-tote).
+function route(){
+  var id=location.hash.slice(1), el=id&&document.getElementById(id);
+  var prod=el&&el.classList.contains('product')?el:null;
+  document.body.classList.toggle('viewing',!!prod);
+  document.querySelectorAll('.product').forEach(function(p){p.hidden=p!==prod});
+  if(prod)window.scrollTo(0,0); else if(el)el.scrollIntoView();
+}
+addEventListener('hashchange',route); route();
+</script>
 </body>
 </html>
