@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab rats club shop</title>
+<meta name="claude:search" content="Storefront page for lab rats club, an apparel and accessories brand from Boston for the chronically curious. Visitors browse the Cohort 1 items: PhD pending tote and cap, Reviewer 2 cap and mug, Major Revisions sticker. Cobalt blue, white and cream with typewriter lettering, laid out like a research paper with figure captions.">
+<style>
+/* Layout idea: the shop reads like a paper. Cobalt title page, then numbered figures on white. Brand kit palette and type; single theme by choice. */
+@font-face{font-family:"DejaVu Sans Mono";src:url(fonts/DejaVuSansMono.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"DejaVu Sans Mono";src:url(fonts/DejaVuSansMono-Bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{
+  --blue:#1039AD; --blue-deep:#0B2A85; --paper:#FFFFFF; --canvas:#E4E9F6; --ink:#000000; --stamp:#BB251F; --rule:#C5CCDF; --mute:#4D5468;
+  --display:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+  --body:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 14.5px/1.65 var(--body)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--canvas);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+.brand{font-weight:700;text-decoration:none;font-size:16px;display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:auto}
+.nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.nav ul a:hover{border-bottom-color:#fff}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding:56px 0 64px}
+.hero h1{font-size:clamp(34px,6.2vw,66px);line-height:1.08;font-weight:700}
+.hero p{margin:20px 0 0;font-size:16px;max-width:34ch}
+.hero .mark{width:100%;max-width:400px;justify-self:center}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:12px 18px;border:2px solid #fff;text-decoration:none;font-weight:700;font-size:14px}
+.btn.solid{background:#fff;color:var(--blue)}
+.btn:hover{background:var(--canvas);border-color:var(--canvas);color:var(--blue-deep)}
+@media (max-width:720px){.hero{grid-template-columns:1fr;padding:36px 0 44px}.hero .mark{max-width:200px;justify-self:start;order:-1}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top"><svg viewBox="310 470 470 270" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M331 720 C336 624 444 531 562 539 C559 512 585 490 613 490 C658 490 684 539 655 571 C714 594 755 649 759 717 Q552 721 331 720 Z M347 706 Q552 707 744 704 C738 647 695 594 631 574 C672 551 652 505 613 504 C585 504 563 534 586 558 C487 530 362 614 347 706Z"/><circle cx="652" cy="638" r="11.8" fill="currentColor"/></svg>lab rats club</a>
+      <ul>
+        <li><a href="#items">items</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>for the chronically curious</h1>
+        <p>apparel &amp; accessories<br>boston, ma</p>
+        <div class="cta">
+          <a class="btn solid" href="#items">See cohort 1</a>
+          <a class="btn" href="https://www.instagram.com/lab_rats_club/">@lab_rats_club</a>
+        </div>
+      </div>
+      <svg class="mark" role="img" aria-label="lab rats club mouse logo" viewBox="310 470 470 270"><path fill="currentColor" fill-rule="evenodd" d="M331 720 C336 624 444 531 562 539 C559 512 585 490 613 490 C658 490 684 539 655 571 C714 594 755 649 759 717 Q552 721 331 720 Z M347 706 Q552 707 744 704 C738 647 695 594 631 574 C672 551 652 505 613 504 C585 504 563 534 586 558 C487 530 362 614 347 706Z"/><circle cx="652" cy="638" r="11.8" fill="currentColor"/></svg>
+    </div>
+  </div>
+</header>
+
+<style>
+section{padding:64px 0}
+.head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:28px}
+.head h2{font-size:clamp(22px,3.4vw,30px)}
+.head span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 24px}
+.item{margin:0;display:flex;flex-direction:column;gap:12px}
+.item img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--blue)}
+.item figcaption{display:flex;flex-direction:column;gap:4px}
+.fig{font-size:12px;color:var(--stamp);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.item h3{font-size:18px;line-height:1.25}
+.item p{margin:0;color:var(--mute);font-size:13.5px}
+.tag{align-self:flex-start;margin-top:6px;font-size:12px;border:1px solid var(--ink);padding:2px 8px}
+@media (max-width:720px){@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:28px 14px}.item h3{font-size:15px}section{padding:44px 0}}
+</style>
+<section id="items">
+  <div class="wrap">
+    <div class="head"><h2>Materials</h2><span>Cohort 1</span></div>
+    <div class="grid">
+      <figure class="item">
+        <img src="img/tote-phd-pending.jpg" width="900" height="1200" alt="Natural canvas tote bag printed with PhD pending in black typewriter lettering">
+        <figcaption><span class="fig">Fig. 1</span><h3>PhD pending tote</h3></figcaption>
+      </figure>
+      <figure class="item">
+        <img src="img/cap-reviewer-2.jpg" width="900" height="1200" alt="Cream cotton cap embroidered with Reviewer 2 in black">
+        <figcaption><span class="fig">Fig. 2</span><h3>Reviewer 2 cap</h3></figcaption>
+      </figure>
+      <figure class="item">
+        <img src="img/cap-phd-pending.jpg" width="900" height="1200" alt="Cream cotton cap embroidered with PhD pending in black">
+        <figcaption><span class="fig">Fig. 3</span><h3>PhD pending cap</h3></figcaption>
+      </figure>
+      <figure class="item">
+        <img src="img/mug-reviewer-2.jpg" width="900" height="1200" alt="White ceramic mug of coffee printed with Reviewer 2 in black">
+        <figcaption><span class="fig">Fig. 4</span><h3>Reviewer 2 mug</h3></figcaption>
+      </figure>
+      <figure class="item">
+        <img src="img/sticker-major-revisions.jpg" width="900" height="1200" alt="Red and white Major Revisions stamp sticker on a silver laptop lid">
+        <figcaption><span class="fig">Fig. 5</span><h3>Major Revisions sticker</h3></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:44px 0;font-size:14px;border-top:2px solid var(--ink)}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.foot h2{font-size:22px}
+.foot p{margin:0;color:var(--mute)}
+.foot a.ig{display:inline-block;background:var(--blue);color:#fff;padding:12px 18px;text-decoration:none;font-weight:700}
+.foot a.ig:hover{background:var(--blue-deep)}
+.foot a:focus-visible{outline-color:var(--blue)}
+</style>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h2>lab rats club</h2>
+    </div>
+    <a class="ig" href="https://www.instagram.com/lab_rats_club/">@lab_rats_club</a>
+  </div>
+</footer>
+
+</body>
+</html>
