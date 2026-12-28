@@ -30,9 +30,11 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 
 <style>
 .top{background:var(--blue);color:#fff;overflow:hidden}
-@keyframes scurry{0%{transform:translateX(-120vw)}12%{transform:translateX(-100vw) translateY(-4px)}24%{transform:translateX(-80vw)}36%{transform:translateX(-60vw) translateY(-4px)}48%{transform:translateX(-42vw)}60%{transform:translateX(-26vw) translateY(-3px)}72%{transform:translateX(-12vw)}86%{transform:translateX(-3vw) translateY(-2px)}100%{transform:none}}
 @keyframes sniff{0%,100%{transform:none}25%{transform:translateX(6px) rotate(2deg)}50%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(3px)}}
-.hero .mark{animation:scurry 1.1s ease-out both;transform-origin:60% 100%}
+@keyframes idle{0%,100%{transform:none}4%{transform:translateX(5px) rotate(2deg)}8%{transform:translateX(-3px) rotate(-2deg)}12%{transform:none}50%{transform:scale(1.02,.97)}56%{transform:none}}
+@keyframes blink{0%,40%,48%,100%{transform:scaleY(1)}44%{transform:scaleY(.1)}}
+.hero .mark{animation:idle 4s infinite;transform-origin:60% 100%}
+.hero .mark circle{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
 .hero .mark:hover{animation:sniff .5s}
 .brand svg{transition:transform .25s}
 .brand:hover svg{transform:translateX(5px)}
