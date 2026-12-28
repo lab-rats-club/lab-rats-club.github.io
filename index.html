@@ -30,9 +30,9 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 
 <style>
 .top{background:var(--blue);color:#fff;overflow:hidden}
-@keyframes scurry{0%{transform:translateX(-120vw)}30%{transform:translateX(-38vw) translateY(-5px)}36%{transform:translateX(-36vw)}40%{transform:translateX(-36vw) rotate(-4deg)}46%{transform:translateX(-36vw) rotate(3deg)}52%{transform:translateX(-36vw)}84%{transform:translateX(4%) translateY(-4px)}92%{transform:translateX(-1%)}100%{transform:none}}
+@keyframes scurry{0%{transform:translateX(-120vw)}10%{transform:translateX(-62vw)}18%{transform:translateX(-62vw)}28%{transform:translateX(-52vw)}36%{transform:translateX(-52vw) rotate(-2deg)}46%{transform:translateX(-43vw)}54%{transform:translateX(-43vw) rotate(2deg)}62%{transform:translateX(-43vw) rotate(-3deg)}68%{transform:translateX(-45vw) skewX(6deg)}90%{transform:translateX(5%) skewX(-10deg)}96%{transform:translateX(-1%) skewX(2deg)}100%{transform:none}}
 @keyframes sniff{0%,100%{transform:none}25%{transform:translateX(6px) rotate(2deg)}50%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(3px)}}
-.hero .mark{animation:scurry 1.9s cubic-bezier(.3,.7,.3,1) both;transform-origin:60% 100%}
+.hero .mark{animation:scurry 2.8s ease-in-out both;transform-origin:60% 100%}
 .hero .mark:hover{animation:sniff .5s}
 .brand svg{transition:transform .25s}
 .brand:hover svg{transform:translateX(5px)}
@@ -136,6 +136,7 @@ section{padding:64px 0}
 .versions a[aria-current]{background:var(--ink);color:#fff}
 .versions a:not([aria-current]):hover{border-color:var(--blue);color:var(--blue)}
 .price{margin:0;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.ship{margin:-8px 0 0;font-size:13px;color:var(--mute)}
 .desc,.soon{margin:0;color:var(--mute)}
 .buy{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;border:2px solid var(--blue);padding:14px 22px;font-weight:700;text-decoration:none}
 .buy:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
@@ -157,6 +158,7 @@ section{padding:64px 0}
           <a href="#masters-pending-tote">Masters pending</a>
         </div>
         <p class="price">$45</p>
+        <p class="ship">Free US shipping</p>
         <p class="desc">Natural canvas tote, black typewriter print.</p>
         <a class="buy" href="https://square.link/u/7DySO5I1">Pre-order</a>
       </div>
@@ -176,6 +178,7 @@ section{padding:64px 0}
           <a href="#masters-pending-tote" aria-current="true">Masters pending</a>
         </div>
         <p class="price">$45</p>
+        <p class="ship">Free US shipping</p>
         <p class="desc">Natural canvas tote, black typewriter print.</p>
         <p class="soon">Pre-order link coming soon.</p>
         <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
@@ -192,6 +195,7 @@ section{padding:64px 0}
         <span class="fig">Fig. 2 &middot; Cohort 1</span>
         <h2>Reviewer 2 cap</h2>
         <p class="price">$25</p>
+        <p class="ship">+ $5 flat US shipping</p>
         <p class="desc">Cream twill cap, black embroidery.</p>
         <p class="soon">Pre-order link coming soon.</p>
         <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
@@ -212,6 +216,7 @@ section{padding:64px 0}
           <a href="#masters-pending-cap">Masters pending</a>
         </div>
         <p class="price">$25</p>
+        <p class="ship">+ $5 flat US shipping</p>
         <p class="desc">Cream twill cap, black embroidery.</p>
         <p class="soon">Pre-order link coming soon.</p>
         <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
@@ -232,6 +237,7 @@ section{padding:64px 0}
           <a href="#masters-pending-cap" aria-current="true">Masters pending</a>
         </div>
         <p class="price">$25</p>
+        <p class="ship">+ $5 flat US shipping</p>
         <p class="desc">Cream twill cap, black embroidery.</p>
         <p class="soon">Pre-order link coming soon.</p>
         <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
@@ -248,6 +254,7 @@ section{padding:64px 0}
         <span class="fig">Fig. 4 &middot; Cohort 1</span>
         <h2>Reviewer 2 mug</h2>
         <p class="price">$25</p>
+        <p class="ship">+ $5 flat US shipping</p>
         <p class="desc">White ceramic mug, black print.</p>
         <p class="soon">Pre-order link coming soon.</p>
         <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
@@ -264,6 +271,7 @@ section{padding:64px 0}
         <span class="fig">Fig. 5 &middot; Cohort 1</span>
         <h2>Major Revisions sticker</h2>
         <p class="price">$5</p>
+        <p class="ship">+ $1 flat US shipping</p>
         <p class="desc">Red rubber-stamp sticker.</p>
         <p class="soon">Pre-order link coming soon.</p>
         <a class="buy alt" href="https://www.instagram.com/lab_rats_club/">Ask on Instagram</a>
