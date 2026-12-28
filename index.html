@@ -89,9 +89,13 @@ section{padding:64px 0}
 .item h3{font-size:18px;line-height:1.25}
 .vnote{font-size:12px;color:var(--mute)}
 .vwrap{position:relative}
-.vtoggle{position:absolute;top:8px;left:8px;display:flex;gap:4px;opacity:0;transition:opacity .15s}
-.vwrap:hover .vtoggle,.vtoggle:focus-within{opacity:1}
-@media (hover:none){.vtoggle{opacity:1}}
+.swap{position:relative;display:block;margin-bottom:4px}
+.swap img{margin:0}
+.swap .alt{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .25s}
+.vwrap.m .swap .alt{opacity:1}
+.vtoggle{position:absolute;top:8px;left:8px;display:none;gap:4px}
+@media (hover:hover){.vwrap:hover .swap .alt{opacity:1}}
+@media (hover:none){.vtoggle{display:flex}}
 .vtoggle button{font:700 12px var(--body);padding:6px 9px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .vtoggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .vtoggle button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -103,14 +107,17 @@ section{padding:64px 0}
     <div class="grid">
       <div class="vwrap">
       <a class="item" href="#phd-pending-tote">
-        <img src="img/tote-phd-pending.jpg" width="900" height="1200" alt="Natural canvas tote bag printed with PhD pending in black typewriter lettering">
+        <span class="swap">
+          <img src="img/tote-phd-pending.jpg" width="900" height="1200" alt="Natural canvas tote bag printed with PhD pending in black typewriter lettering">
+          <img class="alt" src="img/tote-masters-pending.jpg" width="900" height="1200" alt="Natural canvas tote bag printed with Masters pending in black typewriter lettering">
+        </span>
         <span class="fig">Fig. 1</span>
         <h3>PhD/Masters Pending tote</h3>
         <span class="vnote">2 versions</span>
       </a>
         <div class="vtoggle" role="group" aria-label="Tote version">
-          <button type="button" id="v-phd" aria-pressed="true" data-href="#phd-pending-tote" data-img="img/tote-phd-pending.jpg" data-name="PhD pending tote" data-alt="Natural canvas tote bag printed with PhD pending in black typewriter lettering">PhD</button>
-          <button type="button" id="v-masters" aria-pressed="false" data-href="#masters-pending-tote" data-img="img/tote-masters-pending.jpg" data-name="Masters pending tote" data-alt="Natural canvas tote bag printed with Masters pending in black typewriter lettering">Masters</button>
+          <button type="button" id="v-phd" aria-pressed="true" data-v="phd">PhD</button>
+          <button type="button" id="v-masters" aria-pressed="false" data-v="masters">Masters</button>
         </div>
       </div>
       <a class="item" href="#reviewer-2-cap">
@@ -370,13 +377,14 @@ function route(){
   document.querySelectorAll('.product').forEach(function(p){p.hidden=p!==prod});
   if(prod)window.scrollTo(0,0); else if(el)el.scrollIntoView();
 }
-document.querySelectorAll('.vtoggle button').forEach(function(b){
-  b.addEventListener('click',function(){
-    var w=b.closest('.vwrap'),a=w.querySelector('a.item'),im=a.querySelector('img');
-    w.querySelectorAll('.vtoggle button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    a.setAttribute('href',b.dataset.href); im.src=b.dataset.img; im.alt=b.dataset.alt;
-  });
-});
+(function(){
+  var w=document.querySelector('.vwrap'); if(!w)return;
+  var a=w.querySelector('a.item');
+  function show(m){w.classList.toggle('m',m);a.setAttribute('href',m?'#masters-pending-tote':'#phd-pending-tote');
+    w.querySelectorAll('.vtoggle button').forEach(function(x){x.setAttribute('aria-pressed',(x.dataset.v==='masters')===m?'true':'false')});}
+  if(matchMedia('(hover:hover)').matches){a.addEventListener('mouseenter',function(){show(true)});a.addEventListener('mouseleave',function(){show(false)});}
+  w.querySelectorAll('.vtoggle button').forEach(function(x){x.addEventListener('click',function(){show(x.dataset.v==='masters')})});
+})();
 addEventListener('hashchange',route); route();
 </script>
 </body>
