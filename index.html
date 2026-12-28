@@ -206,6 +206,8 @@ section{padding:64px 0}
 .versions a,.versions button{padding:8px 12px;border:2px solid var(--ink);text-decoration:none;font:700 13px var(--body);background:#fff;color:var(--ink);cursor:pointer}
 .versions a[aria-current],.versions button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .versions a:not([aria-current]):hover{border-color:var(--blue);color:var(--blue)}
+.versions .lbl{align-self:center;font-size:13px;color:var(--mute);margin-right:4px}
+.sizes button{min-width:44px}
 .price{margin:0;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
 .ship{margin:-8px 0 0;font-size:13px;color:var(--mute)}
 .desc,.soon{margin:0;color:var(--mute)}
@@ -314,6 +316,11 @@ section{padding:64px 0}
           <button type="button" aria-pressed="true" data-img="img/tee-final-v7-white.jpg" data-alt="Folded white t-shirt printed with final_v7_FINAL_revised.pdf in blue monospace lettering">White</button>
           <button type="button" aria-pressed="false" data-img="img/tee-final-v7.jpg" data-alt="Folded cream t-shirt printed with final_v7_FINAL_revised.pdf in black monospace lettering">Cream</button>
         </div>
+        <div class="versions sizes" role="group" aria-label="Size">
+          <span class="lbl">Size</span>
+          <button type="button" aria-pressed="true">M</button>
+          <button type="button" aria-pressed="false">L</button>
+        </div>
         <p class="price">$45</p>
         <a class="buy" href="https://square.link/u/9SKIkIqQ">Pre-order</a>
       </div>
@@ -331,6 +338,11 @@ section{padding:64px 0}
         <div class="versions colors" role="group" aria-label="Color">
           <button type="button" aria-pressed="true" data-img="img/tee-it-worked-yesterday-white.jpg" data-alt="Folded white t-shirt printed with It worked yesterday in blue typewriter lettering">White</button>
           <button type="button" aria-pressed="false" data-img="img/tee-it-worked-yesterday.jpg" data-alt="Folded cream t-shirt printed with It worked yesterday in black typewriter lettering">Cream</button>
+        </div>
+        <div class="versions sizes" role="group" aria-label="Size">
+          <span class="lbl">Size</span>
+          <button type="button" aria-pressed="true">M</button>
+          <button type="button" aria-pressed="false">L</button>
         </div>
         <p class="price">$45</p>
         <a class="buy" href="https://square.link/u/rVtPlYWM">Pre-order</a>
@@ -380,6 +392,11 @@ section{padding:64px 0}
           <button type="button" aria-pressed="true" data-img="img/tee-under-review-white.jpg" data-alt="Folded white t-shirt printed with under review in blue typewriter lettering">White</button>
           <button type="button" aria-pressed="false" data-img="img/tee-under-review.jpg" data-alt="Folded cream t-shirt printed with under review in black typewriter lettering">Cream</button>
         </div>
+        <div class="versions sizes" role="group" aria-label="Size">
+          <span class="lbl">Size</span>
+          <button type="button" aria-pressed="true">M</button>
+          <button type="button" aria-pressed="false">L</button>
+        </div>
         <p class="price">$45</p>
         <a class="buy" href="https://square.link/u/LHLoVTe9">Pre-order</a>
       </div>
@@ -428,6 +445,9 @@ document.querySelectorAll('.colors button').forEach(function(b){
     b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     im.src=b.dataset.img; im.alt=b.dataset.alt;
   });
+});
+document.querySelectorAll('.sizes button').forEach(function(b){
+  b.addEventListener('click',function(){b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
 });
 addEventListener('hashchange',route); route();
 </script>
