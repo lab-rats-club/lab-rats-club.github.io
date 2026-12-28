@@ -230,7 +230,6 @@ section{padding:64px 0}
         </div>
         <p class="price">$45</p>
         <p class="ship">Free US shipping</p>
-        <p class="desc">Natural canvas tote, blue typewriter print.</p>
         <a class="buy" href="https://square.link/u/7DySO5I1">Pre-order</a>
       </div>
     </div>
@@ -249,7 +248,6 @@ section{padding:64px 0}
           <a href="#masters-pending-tote" aria-current="true">Masters pending</a>
         </div>
         <p class="price">$45</p>
-        <p class="desc">Natural canvas tote, blue typewriter print.</p>
         <a class="buy" href="https://square.link/u/iVG97B5P">Pre-order</a>
       </div>
     </div>
@@ -313,11 +311,10 @@ section{padding:64px 0}
         <span class="fig">Fig. 5 &middot; Cohort 1</span>
         <h2>final.pdf tee</h2>
         <div class="versions colors" role="group" aria-label="Color">
-          <button type="button" aria-pressed="true" data-img="img/tee-final-v7-white.jpg" data-alt="Folded white t-shirt printed with final_v7_FINAL_revised.pdf in blue monospace lettering" data-desc="White tee, blue monospace print.">White</button>
-          <button type="button" aria-pressed="false" data-img="img/tee-final-v7.jpg" data-alt="Folded cream t-shirt printed with final_v7_FINAL_revised.pdf in black monospace lettering" data-desc="Cream tee, black monospace print.">Cream</button>
+          <button type="button" aria-pressed="true" data-img="img/tee-final-v7-white.jpg" data-alt="Folded white t-shirt printed with final_v7_FINAL_revised.pdf in blue monospace lettering">White</button>
+          <button type="button" aria-pressed="false" data-img="img/tee-final-v7.jpg" data-alt="Folded cream t-shirt printed with final_v7_FINAL_revised.pdf in black monospace lettering">Cream</button>
         </div>
         <p class="price">$45</p>
-        <p class="desc">White tee, blue monospace print.</p>
         <a class="buy" href="https://square.link/u/9SKIkIqQ">Pre-order</a>
       </div>
     </div>
@@ -332,11 +329,10 @@ section{padding:64px 0}
         <span class="fig">Fig. 6 &middot; Cohort 1</span>
         <h2>It worked yesterday tee</h2>
         <div class="versions colors" role="group" aria-label="Color">
-          <button type="button" aria-pressed="true" data-img="img/tee-it-worked-yesterday-white.jpg" data-alt="Folded white t-shirt printed with It worked yesterday in blue typewriter lettering" data-desc="White tee, blue typewriter print.">White</button>
-          <button type="button" aria-pressed="false" data-img="img/tee-it-worked-yesterday.jpg" data-alt="Folded cream t-shirt printed with It worked yesterday in black typewriter lettering" data-desc="Cream tee, black typewriter print.">Cream</button>
+          <button type="button" aria-pressed="true" data-img="img/tee-it-worked-yesterday-white.jpg" data-alt="Folded white t-shirt printed with It worked yesterday in blue typewriter lettering">White</button>
+          <button type="button" aria-pressed="false" data-img="img/tee-it-worked-yesterday.jpg" data-alt="Folded cream t-shirt printed with It worked yesterday in black typewriter lettering">Cream</button>
         </div>
         <p class="price">$45</p>
-        <p class="desc">White tee, blue typewriter print.</p>
         <a class="buy" href="https://square.link/u/rVtPlYWM">Pre-order</a>
       </div>
     </div>
@@ -381,11 +377,10 @@ section{padding:64px 0}
         <span class="fig">Fig. 9 &middot; Cohort 1</span>
         <h2>Under review tee</h2>
         <div class="versions colors" role="group" aria-label="Color">
-          <button type="button" aria-pressed="true" data-img="img/tee-under-review-white.jpg" data-alt="Folded white t-shirt printed with under review in blue typewriter lettering" data-desc="White tee, blue typewriter print.">White</button>
-          <button type="button" aria-pressed="false" data-img="img/tee-under-review.jpg" data-alt="Folded cream t-shirt printed with under review in black typewriter lettering" data-desc="Cream tee, black typewriter print.">Cream</button>
+          <button type="button" aria-pressed="true" data-img="img/tee-under-review-white.jpg" data-alt="Folded white t-shirt printed with under review in blue typewriter lettering">White</button>
+          <button type="button" aria-pressed="false" data-img="img/tee-under-review.jpg" data-alt="Folded cream t-shirt printed with under review in black typewriter lettering">Cream</button>
         </div>
         <p class="price">$45</p>
-        <p class="desc">White tee, blue typewriter print.</p>
         <a class="buy" href="https://square.link/u/LHLoVTe9">Pre-order</a>
       </div>
     </div>
@@ -431,7 +426,7 @@ document.querySelectorAll('.colors button').forEach(function(b){
   b.addEventListener('click',function(){
     var sec=b.closest('.product'),im=sec.querySelector('.pd img');
     b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    im.src=b.dataset.img; im.alt=b.dataset.alt; sec.querySelector('.desc').textContent=b.dataset.desc;
+    im.src=b.dataset.img; im.alt=b.dataset.alt;
   });
 });
 addEventListener('hashchange',route); route();
