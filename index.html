@@ -105,7 +105,7 @@ section{padding:64px 0}
   <div class="wrap">
     <div class="head"><h2>Materials</h2><span>Cohort 1</span></div>
     <div class="grid">
-      <div class="vwrap">
+      <div class="vwrap" data-href0="#phd-pending-tote" data-href1="#masters-pending-tote">
       <a class="item" href="#phd-pending-tote">
         <span class="swap">
           <img src="img/tote-phd-pending.jpg" width="900" height="1200" alt="Natural canvas tote bag printed with PhD pending in black typewriter lettering">
@@ -116,8 +116,8 @@ section{padding:64px 0}
         <span class="vnote">2 versions</span>
       </a>
         <div class="vtoggle" role="group" aria-label="Tote version">
-          <button type="button" id="v-phd" aria-pressed="true" data-v="phd">PhD</button>
-          <button type="button" id="v-masters" aria-pressed="false" data-v="masters">Masters</button>
+          <button type="button" aria-pressed="true" data-v="0">PhD</button>
+          <button type="button" aria-pressed="false" data-v="1">Masters</button>
         </div>
       </div>
       <a class="item" href="#reviewer-2-cap">
@@ -155,11 +155,21 @@ section{padding:64px 0}
         <span class="fig">Fig. 8</span>
         <h3>Control is out of control sticker</h3>
       </a>
+      <div class="vwrap">
       <a class="item" href="#under-review-tee">
-        <img src="img/tee-under-review.jpg" width="900" height="1200" alt="Folded cream t-shirt printed with under review in black typewriter lettering">
+        <span class="swap">
+          <img src="img/tee-under-review.jpg" width="900" height="1200" alt="Folded cream t-shirt printed with under review in black typewriter lettering">
+          <img class="alt" src="img/tee-under-review-white.jpg" width="900" height="1200" alt="Folded white t-shirt printed with under review in blue typewriter lettering">
+        </span>
         <span class="fig">Fig. 9</span>
         <h3>Under review tee</h3>
+        <span class="vnote">2 colors</span>
       </a>
+        <div class="vtoggle" role="group" aria-label="Tee color">
+          <button type="button" aria-pressed="true" data-v="0">Cream</button>
+          <button type="button" aria-pressed="false" data-v="1">White</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -173,8 +183,8 @@ section{padding:64px 0}
 .info{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .info h2{font-size:clamp(26px,4.4vw,42px);line-height:1.12}
 .versions{display:flex;flex-wrap:wrap;gap:8px}
-.versions a{padding:8px 12px;border:2px solid var(--ink);text-decoration:none;font-size:13px;font-weight:700}
-.versions a[aria-current]{background:var(--ink);color:#fff}
+.versions a,.versions button{padding:8px 12px;border:2px solid var(--ink);text-decoration:none;font:700 13px var(--body);background:#fff;color:var(--ink);cursor:pointer}
+.versions a[aria-current],.versions button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .versions a:not([aria-current]):hover{border-color:var(--blue);color:var(--blue)}
 .price{margin:0;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
 .ship{margin:-8px 0 0;font-size:13px;color:var(--mute)}
@@ -342,6 +352,10 @@ section{padding:64px 0}
       <div class="info">
         <span class="fig">Fig. 9 &middot; Cohort 1</span>
         <h2>Under review tee</h2>
+        <div class="versions colors" role="group" aria-label="Color">
+          <button type="button" aria-pressed="true" data-img="img/tee-under-review.jpg" data-alt="Folded cream t-shirt printed with under review in black typewriter lettering" data-desc="Cream tee, black typewriter print.">Cream</button>
+          <button type="button" aria-pressed="false" data-img="img/tee-under-review-white.jpg" data-alt="Folded white t-shirt printed with under review in blue typewriter lettering" data-desc="White tee, blue typewriter print.">White</button>
+        </div>
         <p class="price">$45</p>
         <p class="desc">Cream tee, black typewriter print.</p>
         <a class="buy" href="https://square.link/u/LHLoVTe9">Pre-order</a>
@@ -377,14 +391,21 @@ function route(){
   document.querySelectorAll('.product').forEach(function(p){p.hidden=p!==prod});
   if(prod)window.scrollTo(0,0); else if(el)el.scrollIntoView();
 }
-(function(){
-  var w=document.querySelector('.vwrap'); if(!w)return;
+document.querySelectorAll('.vwrap').forEach(function(w){
   var a=w.querySelector('a.item');
-  function show(m){w.classList.toggle('m',m);a.setAttribute('href',m?'#masters-pending-tote':'#phd-pending-tote');
-    w.querySelectorAll('.vtoggle button').forEach(function(x){x.setAttribute('aria-pressed',(x.dataset.v==='masters')===m?'true':'false')});}
+  function show(m){w.classList.toggle('m',m);
+    if(w.dataset.href1)a.setAttribute('href',m?w.dataset.href1:w.dataset.href0);
+    w.querySelectorAll('.vtoggle button').forEach(function(x){x.setAttribute('aria-pressed',(x.dataset.v==='1')===m?'true':'false')});}
   if(matchMedia('(hover:hover)').matches){a.addEventListener('mouseenter',function(){show(true)});a.addEventListener('mouseleave',function(){show(false)});}
-  w.querySelectorAll('.vtoggle button').forEach(function(x){x.addEventListener('click',function(){show(x.dataset.v==='masters')})});
-})();
+  w.querySelectorAll('.vtoggle button').forEach(function(x){x.addEventListener('click',function(){show(x.dataset.v==='1')})});
+});
+document.querySelectorAll('.colors button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sec=b.closest('.product'),im=sec.querySelector('.pd img');
+    b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    im.src=b.dataset.img; im.alt=b.dataset.alt; sec.querySelector('.desc').textContent=b.dataset.desc;
+  });
+});
 addEventListener('hashchange',route); route();
 </script>
 </body>
